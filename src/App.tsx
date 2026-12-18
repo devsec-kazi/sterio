@@ -146,7 +146,8 @@ export default function App() {
     const tabId = getTabId();
 
     const socket = io(serverUrl, {
-      transports: ['polling', 'websocket'],
+      transports: ['websocket', 'polling'],
+      tryAllTransports: true,
       auth: { deviceId, tabId },
     });
 
