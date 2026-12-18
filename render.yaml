@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sterio-chat-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://sterio-xi.vercel.app
