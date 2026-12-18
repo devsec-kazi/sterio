@@ -122,7 +122,7 @@ export const EntryScreen: React.FC<EntryScreenProps> = ({
             <div className="flex items-center gap-2.5 shrink-0">
               <StereoLogo size="sm" />
               <span className="font-display text-xl font-bold tracking-tight whitespace-nowrap">
-                Stereo
+                Strandom
               </span>
             </div>
 

@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Stereo',
-          short_name: 'Stereo',
+          name: 'Strandom',
+          short_name: 'Strandom',
           description: 'Anonymous 1-to-1 random text chat with interest-based matching.',
           theme_color: '#0B0D12',
           background_color: '#0B0D12',

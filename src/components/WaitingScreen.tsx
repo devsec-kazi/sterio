@@ -32,7 +32,7 @@ export const WaitingScreen: React.FC<WaitingScreenProps> = ({
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center text-center">
         <div className="mb-8 flex items-center gap-2.5">
           <StereoLogo size="sm" />
-          <span className="font-display text-xl font-bold tracking-tight">Stereo</span>
+          <span className="font-display text-xl font-bold tracking-tight">Strandom</span>
         </div>
 
         <div aria-hidden="true" className="mb-8 flex h-16 items-center justify-center gap-2">

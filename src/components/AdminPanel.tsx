@@ -368,7 +368,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackHome }) => {
           <div className="flex items-center gap-3 min-w-0">
             <StereoLogo size="sm" />
             <div className="flex items-center gap-2 text-sm truncate">
-              <span className="font-display font-bold text-base">Stereo</span>
+              <span className="font-display font-bold text-base">Strandom</span>
               <span className="text-[var(--text-muted)]">/</span>
               <span className="font-medium text-[var(--text-secondary)]">Admin</span>
             </div>

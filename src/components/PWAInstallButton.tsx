@@ -42,7 +42,7 @@ export const PWAInstallButton: React.FC = () => {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
             <div className="w-full max-w-xs rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xl space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-base font-bold">Install Stereo</h3>
+                <h3 className="font-display text-base font-bold">Install Strandom</h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}

@@ -476,7 +476,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             <div className="flex items-center gap-1.5 shrink-0">
               <StereoLogo size="xs" />
               <span className="hidden md:inline font-display text-sm font-bold tracking-tight">
-                Stereo
+                Strandom
               </span>
             </div>
 

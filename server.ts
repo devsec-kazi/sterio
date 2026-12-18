@@ -892,11 +892,11 @@ async function startServer() {
   }
 
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Stereo server running on http://0.0.0.0:${PORT}`);
+    console.log(`Strandom server running on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Stereo server:', err);
+  console.error('Failed to start Strandom server:', err);
   process.exit(1);
 });
