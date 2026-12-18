@@ -53,6 +53,14 @@ Stereo is a full-stack, mobile-first random text chat web application built with
 
 ---
 
+## Deploy the Frontend on Vercel
+
+The Vercel frontend needs a separate persistent Node.js server for matchmaking and Socket.IO. Deploy this repository's server on a host that supports long-lived WebSocket connections, then set `VITE_SERVER_URL` in the Vercel project's environment variables to that server's origin. On the backend, set `CORS_ORIGIN` to the Vercel site origin. Redeploy the Vercel frontend after setting the variable.
+
+Vercel's static Vite deployment alone does not run `server.ts`, so the chat queue and Socket.IO endpoint must be provided by the separate server.
+
+---
+
 ## Deploy on a VPS (Node.js + PM2 + Nginx + Cloudflare)
 
 ### 1. Prepare Server & Build

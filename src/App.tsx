@@ -128,7 +128,10 @@ export default function App() {
 
   // Fetch initial online count + connect Socket.IO
   useEffect(() => {
-    fetch('/api/stats')
+    const serverUrl = import.meta.env.VITE_SERVER_URL?.trim() || undefined;
+    const statsUrl = serverUrl ? new URL('/api/stats', serverUrl) : '/api/stats';
+
+    fetch(statsUrl)
       .then((res) => res.json())
       .then((data: { online?: number }) => {
         if (typeof data.online === 'number') {
@@ -140,12 +143,21 @@ export default function App() {
     const deviceId = getDeviceId();
     const tabId = getTabId();
 
-    const socket = io({
+    const socket = io(serverUrl, {
       transports: ['websocket', 'polling'],
       auth: { deviceId, tabId },
     });
 
     socketRef.current = socket;
+
+    socket.on('connect', () => {
+      setEntryError(null);
+    });
+
+    socket.on('connect_error', () => {
+      setEntryError('Unable to connect to the chat server. Please try again.');
+      setStage((current) => (current === 'waiting' ? 'entry' : current));
+    });
 
     socket.on('stats:online', (payload: { count?: number }) => {
       if (typeof payload?.count === 'number') {
@@ -342,6 +354,7 @@ export default function App() {
     setPreferences(prefs);
     setHasSubmittedEntry(true);
     setEntryError(null);
+    setStage('waiting');
     socketRef.current?.emit('queue:join', prefs);
   };
 
