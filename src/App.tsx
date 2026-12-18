@@ -146,7 +146,7 @@ export default function App() {
     const tabId = getTabId();
 
     const socket = io(serverUrl, {
-      transports: ['websocket', 'polling'],
+      transports: ['polling', 'websocket'],
       auth: { deviceId, tabId },
     });
 
@@ -156,8 +156,8 @@ export default function App() {
       setEntryError(null);
     });
 
-    socket.on('connect_error', () => {
-      setEntryError('Unable to connect to the chat server. Please try again.');
+    socket.on('connect_error', (error) => {
+      setEntryError(`Unable to connect to the chat server: ${error.message}`);
       setStage((current) => (current === 'waiting' ? 'entry' : current));
     });
 
