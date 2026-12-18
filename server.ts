@@ -323,7 +323,7 @@ setInterval(() => {
   }
 }, 1000);
 
-io.on('connection', async (socket) => {
+io.on('connection', (socket) => {
   const ip = extractClientIp(socket.request);
   const auth = socket.handshake.auth as { deviceId?: unknown; tabId?: unknown } | undefined;
 
@@ -337,9 +337,13 @@ io.on('connection', async (socket) => {
       ? auth.tabId
       : `tab_${crypto.randomUUID()}`;
 
-  const geo = await lookupGeoForRequest(socket.request, ip);
-
-  socketMeta.set(socket.id, { ip, deviceId, tabId, geo });
+  const geoPromise = lookupGeoForRequest(socket.request, ip);
+  socketMeta.set(socket.id, {
+    ip,
+    deviceId,
+    tabId,
+    geo: { countryCode: 'XX', countryName: 'Unknown' },
+  });
   matchmaking.registerOnline(socket.id);
   io.emit('stats:online', { count: matchmaking.getStats(0, 0).onlineUsers });
 
@@ -368,7 +372,7 @@ io.on('connection', async (socket) => {
     return true;
   }
 
-  socket.on('queue:join', (payload: unknown) => {
+  socket.on('queue:join', async (payload: unknown) => {
     if (!ensureNotBanned()) return;
     const meta = socketMeta.get(socket.id);
     if (!meta) return;
@@ -391,6 +395,9 @@ io.on('connection', async (socket) => {
     }
 
     const interests = sanitizeInterests(data.interests);
+
+    meta.geo = await geoPromise;
+    if (!socket.connected) return;
 
     // Leave any lingering room first
     const closed = matchmaking.closeRoomBySocket(socket.id);
