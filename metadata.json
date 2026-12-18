@@ -1,0 +1,6 @@
+{
+  "name": "Stereo",
+  "description": "Anonymous 1-to-1 random text chat with interest-based matching, real-time status, and server-side safety moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

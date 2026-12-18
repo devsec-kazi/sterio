@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0B0D12"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#1E2433" stroke-width="4"/>
+  <!-- Left Channel Wave -->
+  <path d="M168 184C132 220 132 292 168 328" stroke="#6366F1" stroke-width="28" stroke-linecap="round"/>
+  <path d="M214 216C194 238 194 274 214 296" stroke="#A5B4FC" stroke-width="24" stroke-linecap="round"/>
+  <!-- Center Node -->
+  <circle cx="256" cy="256" r="24" fill="#F8FAFC"/>
+  <!-- Right Channel Wave -->
+  <path d="M298 216C318 238 318 274 298 296" stroke="#A5B4FC" stroke-width="24" stroke-linecap="round"/>
+  <path d="M344 184C380 220 380 292 344 328" stroke="#6366F1" stroke-width="28" stroke-linecap="round"/>
+</svg>
