@@ -128,7 +128,9 @@ export default function App() {
 
   // Fetch initial online count + connect Socket.IO
   useEffect(() => {
-    const serverUrl = import.meta.env.VITE_SERVER_URL?.trim() || undefined;
+    const serverUrl =
+      import.meta.env.VITE_SERVER_URL?.trim() ||
+      (import.meta.env.PROD ? 'https://sterio-chat-server.onrender.com' : undefined);
     const statsUrl = serverUrl ? new URL('/api/stats', serverUrl) : '/api/stats';
 
     fetch(statsUrl)
